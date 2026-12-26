@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1312" height="405" viewBox="0 0 1312 405" role="img" aria-labelledby="title desc">
+<title id="title">Writeback timeline with and without forwarding</title>
+<desc id="desc">Eight instructions finish in the same order. With forwarding, the final ADDI retires in cycle 15 instead of cycle 22. A load-use bubble reaches WB in cycle 10.</desc>
+<style>
+text{font-family:Arial,'Liberation Sans',sans-serif;font-size:19px;fill:#193047}
+.num{font-size:17px;font-weight:600;fill:#48617c}
+.lab{font-size:20px;font-weight:700}
+.inst{font-size:15px;font-weight:bold;fill:#ffffff}
+</style>
+<rect width="1312" height="405" fill="#f8fafc"/>
+<text x="27" y="43" style="font-size:28px;font-weight:700">Forwarding saves seven cycles</text>
+<text x="1284" y="42" text-anchor="end" style="font-size:20px;fill:#42627e">sum_branch  /  8 retired instructions  /  WB stage</text>
+<rect x="24" y="69" width="1264" height="189" rx="10" fill="white" stroke="#cad8e3"/>
+<path d="M25 112H1287 M25 185H1287" fill="none" stroke="#d0dce6"/>
+<text x="39" y="97" class="num">Cycle</text>
+<text class="num" x="208" y="97" text-anchor="middle">1</text><path d="M183 70V257" stroke="#deE7ee"/>
+<text class="num" x="258" y="97" text-anchor="middle">2</text><path d="M233 70V257" stroke="#deE7ee"/>
+<text class="num" x="308" y="97" text-anchor="middle">3</text><path d="M283 70V257" stroke="#deE7ee"/>
+<text class="num" x="358" y="97" text-anchor="middle">4</text><path d="M333 70V257" stroke="#deE7ee"/>
+<text class="num" x="408" y="97" text-anchor="middle">5</text><path d="M383 70V257" stroke="#deE7ee"/>
+<text class="num" x="458" y="97" text-anchor="middle">6</text><path d="M433 70V257" stroke="#deE7ee"/>
+<text class="num" x="508" y="97" text-anchor="middle">7</text><path d="M483 70V257" stroke="#deE7ee"/>
+<text class="num" x="558" y="97" text-anchor="middle">8</text><path d="M533 70V257" stroke="#deE7ee"/>
+<text class="num" x="608" y="97" text-anchor="middle">9</text><path d="M583 70V257" stroke="#deE7ee"/>
+<text class="num" x="658" y="97" text-anchor="middle">10</text><path d="M633 70V257" stroke="#deE7ee"/>
+<text class="num" x="708" y="97" text-anchor="middle">11</text><path d="M683 70V257" stroke="#deE7ee"/>
+<text class="num" x="758" y="97" text-anchor="middle">12</text><path d="M733 70V257" stroke="#deE7ee"/>
+<text class="num" x="808" y="97" text-anchor="middle">13</text><path d="M783 70V257" stroke="#deE7ee"/>
+<text class="num" x="858" y="97" text-anchor="middle">14</text><path d="M833 70V257" stroke="#deE7ee"/>
+<text class="num" x="908" y="97" text-anchor="middle">15</text><path d="M883 70V257" stroke="#deE7ee"/>
+<text class="num" x="958" y="97" text-anchor="middle">16</text><path d="M933 70V257" stroke="#deE7ee"/>
+<text class="num" x="1008" y="97" text-anchor="middle">17</text><path d="M983 70V257" stroke="#deE7ee"/>
+<text class="num" x="1058" y="97" text-anchor="middle">18</text><path d="M1033 70V257" stroke="#deE7ee"/>
+<text class="num" x="1108" y="97" text-anchor="middle">19</text><path d="M1083 70V257" stroke="#deE7ee"/>
+<text class="num" x="1158" y="97" text-anchor="middle">20</text><path d="M1133 70V257" stroke="#deE7ee"/>
+<text class="num" x="1208" y="97" text-anchor="middle">21</text><path d="M1183 70V257" stroke="#deE7ee"/>
+<text class="num" x="1258" y="97" text-anchor="middle">22</text><path d="M1233 70V257" stroke="#deE7ee"/>
+<text class="lab" x="39" y="142">Baseline</text><text x="39" y="166" style="fill:#48617c;font-size:17px">22 cycles</text>
+<rect x="185" y="123" width="46" height="50" rx="5" fill="#e2eaf2"/>
+<rect x="235" y="123" width="46" height="50" rx="5" fill="#e2eaf2"/>
+<rect x="285" y="123" width="46" height="50" rx="5" fill="#e2eaf2"/>
+<rect x="335" y="123" width="46" height="50" rx="5" fill="#e2eaf2"/>
+<rect x="385" y="123" width="46" height="50" rx="5" fill="#2260a6"/>
+<text x="408" y="154" text-anchor="middle" class="inst">ADDI</text>
+<rect x="435" y="123" width="46" height="50" rx="5" fill="#2260a6"/>
+<text x="458" y="154" text-anchor="middle" class="inst">ADDI</text>
+<rect x="485" y="123" width="46" height="50" rx="5" fill="#fff0c7"/>
+<path d="M499 148h18" stroke="#916113" stroke-width="3" stroke-linecap="round"/>
+<rect x="535" y="123" width="46" height="50" rx="5" fill="#fff0c7"/>
+<path d="M549 148h18" stroke="#916113" stroke-width="3" stroke-linecap="round"/>
+<rect x="585" y="123" width="46" height="50" rx="5" fill="#2260a6"/>
+<text x="608" y="154" text-anchor="middle" class="inst">ADD</text>
+<rect x="635" y="123" width="46" height="50" rx="5" fill="#fff0c7"/>
+<path d="M649 148h18" stroke="#916113" stroke-width="3" stroke-linecap="round"/>
+<rect x="685" y="123" width="46" height="50" rx="5" fill="#fff0c7"/>
+<path d="M699 148h18" stroke="#916113" stroke-width="3" stroke-linecap="round"/>
+<rect x="735" y="123" width="46" height="50" rx="5" fill="#2260a6"/>
+<text x="758" y="154" text-anchor="middle" class="inst">SW</text>
+<rect x="785" y="123" width="46" height="50" rx="5" fill="#2260a6"/>
+<text x="808" y="154" text-anchor="middle" class="inst">LW</text>
+<rect x="835" y="123" width="46" height="50" rx="5" fill="#fff0c7"/>
+<path d="M849 148h18" stroke="#916113" stroke-width="3" stroke-linecap="round"/>
+<rect x="885" y="123" width="46" height="50" rx="5" fill="#fff0c7"/>
+<path d="M899 148h18" stroke="#916113" stroke-width="3" stroke-linecap="round"/>
+<rect x="935" y="123" width="46" height="50" rx="5" fill="#2260a6"/>
+<text x="958" y="154" text-anchor="middle" class="inst">SUB</text>
+<rect x="985" y="123" width="46" height="50" rx="5" fill="#fff0c7"/>
+<path d="M999 148h18" stroke="#916113" stroke-width="3" stroke-linecap="round"/>
+<rect x="1035" y="123" width="46" height="50" rx="5" fill="#fff0c7"/>
+<path d="M1049 148h18" stroke="#916113" stroke-width="3" stroke-linecap="round"/>
+<rect x="1085" y="123" width="46" height="50" rx="5" fill="#2260a6"/>
+<text x="1108" y="154" text-anchor="middle" class="inst">BEQ</text>
+<rect x="1135" y="123" width="46" height="50" rx="5" fill="#ffdad5"/>
+<path d="M1149 148h18" stroke="#b6403b" stroke-width="3" stroke-linecap="round"/>
+<rect x="1185" y="123" width="46" height="50" rx="5" fill="#ffdad5"/>
+<path d="M1199 148h18" stroke="#b6403b" stroke-width="3" stroke-linecap="round"/>
+<rect x="1235" y="123" width="46" height="50" rx="5" fill="#2260a6"/>
+<text x="1258" y="154" text-anchor="middle" class="inst">ADDI</text>
+<text class="lab" x="39" y="215">Forwarding</text><text x="39" y="239" style="fill:#48617c;font-size:17px">15 cycles</text>
+<rect x="185" y="196" width="46" height="50" rx="5" fill="#e2eaf2"/>
+<rect x="235" y="196" width="46" height="50" rx="5" fill="#e2eaf2"/>
+<rect x="285" y="196" width="46" height="50" rx="5" fill="#e2eaf2"/>
+<rect x="335" y="196" width="46" height="50" rx="5" fill="#e2eaf2"/>
+<rect x="385" y="196" width="46" height="50" rx="5" fill="#05756a"/>
+<text x="408" y="227" text-anchor="middle" class="inst">ADDI</text>
+<rect x="435" y="196" width="46" height="50" rx="5" fill="#05756a"/>
+<text x="458" y="227" text-anchor="middle" class="inst">ADDI</text>
+<rect x="485" y="196" width="46" height="50" rx="5" fill="#05756a"/>
+<text x="508" y="227" text-anchor="middle" class="inst">ADD</text>
+<rect x="535" y="196" width="46" height="50" rx="5" fill="#05756a"/>
+<text x="558" y="227" text-anchor="middle" class="inst">SW</text>
+<rect x="585" y="196" width="46" height="50" rx="5" fill="#05756a"/>
+<text x="608" y="227" text-anchor="middle" class="inst">LW</text>
+<rect x="635" y="196" width="46" height="50" rx="5" fill="#fff0c7"/>
+<path d="M649 221h18" stroke="#916113" stroke-width="3" stroke-linecap="round"/>
+<rect x="685" y="196" width="46" height="50" rx="5" fill="#05756a"/>
+<text x="708" y="227" text-anchor="middle" class="inst">SUB</text>
+<rect x="735" y="196" width="46" height="50" rx="5" fill="#05756a"/>
+<text x="758" y="227" text-anchor="middle" class="inst">BEQ</text>
+<rect x="785" y="196" width="46" height="50" rx="5" fill="#ffdad5"/>
+<path d="M799 221h18" stroke="#b6403b" stroke-width="3" stroke-linecap="round"/>
+<rect x="835" y="196" width="46" height="50" rx="5" fill="#ffdad5"/>
+<path d="M849 221h18" stroke="#b6403b" stroke-width="3" stroke-linecap="round"/>
+<rect x="885" y="196" width="46" height="50" rx="5" fill="#05756a"/>
+<text x="908" y="227" text-anchor="middle" class="inst">ADDI</text>
+<rect x="940" y="196" width="339" height="50" fill="#f0faf7" stroke="#86bcaf" stroke-dasharray="5,4" rx="5"/>
+<text x="1109" y="227" text-anchor="middle" style="fill:#087167;font-weight:bold">7 cycles saved</text>
+<rect x="34" y="285" width="21" height="21" rx="4" fill="#e2eaf2"/><text x="66" y="302">Pipeline fill</text>
+<rect x="235" y="285" width="21" height="21" rx="4" fill="#2260a6"/><text x="267" y="302">Baseline WB</text>
+<rect x="446" y="285" width="21" height="21" rx="4" fill="#05756a"/><text x="478" y="302">Forwarded WB</text>
+<rect x="684" y="285" width="21" height="21" rx="4" fill="#fff0c7"/><text x="716" y="302">Data stall reaching WB</text>
+<rect x="988" y="285" width="21" height="21" rx="4" fill="#ffdad5"/><text x="1020" y="302">Branch flush reaching WB</text>
+<text x="30" y="351" style="font-weight:bold">Why is cycle 10 empty?</text>
+<text x="30" y="381">SUB waits for the load in cycle 7. The bubble passes through EX and MEM before reaching WB three cycles later.</text></svg>

@@ -1,0 +1,4 @@
+00900093  // 0x00  addi x1,x0,9      older writer
+00408093  // 0x04  addi x1,x1,4      newer writer, x1 = 13
+00108133  // 0x08  add  x2,x1,x1     expect 26, stale inputs would yield 18
+00000113  // 0x0c  addi x2,x0,0      erase the evidence from the final snapshot

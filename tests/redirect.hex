@@ -1,0 +1,8 @@
+00002083  // 0x00   lw   x1,0(x0)
+00108133  // 0x04   add  x2,x1,x1
+00210663  // 0x08   beq  x2,x2,+12    target 0x14
+00202023  // 0x0c   sw   x2,0(x0)     wrong path
+fff00193  // 0x10   addi x3,x0,-1    wrong path
+00700193  // 0x14   addi x3,x0,7     target
+00000013  // 0x18   addi x0,x0,0     real NOP
+00000063  // 0x1c   beq  x0,x0,0

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1136" height="440" viewBox="0 0 1136 440" role="img" aria-labelledby="title desc">
+<title id="title">IF/ID and ID/EX on eight rising clock edges</title>
+<desc id="desc">At edge 3, ADD stays in IF/ID while ID/EX receives a bubble. At edge 6, a redirect squashes the store before it can reach EX.</desc>
+<style>
+text { font-family:Arial,'Liberation Sans',sans-serif; font-size:19px; fill:#17314b }
+.head { font-size:27px; font-weight:bold }
+.label { fill:#485f77; font-size:18px }
+.mono { font-family:'DejaVu Sans Mono',monospace; font-size:19px }
+.hold { fill:#914506; font-weight:bold }
+.jump { fill:#006b61; font-weight:bold }
+.empty { font-style:italic; fill:#596b80; font-size:18px }
+</style>
+<rect width="1136" height="440" fill="#f7fafc"/>
+<text x="28" y="43" class="head">Two pipeline registers, eight rising edges</text>
+<text x="1108" y="42" class="label" text-anchor="end">Inputs sampled at the edge  /  State just after</text>
+<rect x="24" y="68" width="1088" height="268" rx="9" fill="white" stroke="#c7d6df"/>
+<rect x="416" y="68" width="116" height="268" fill="#fff0d8"/>
+<rect x="764" y="68" width="116" height="268" fill="#d8f4ef"/>
+<path d="M24 110H1112 M24 190H1112 M24 235H1112" stroke="#b4c7d5" fill="none"/>
+<path d="M184 68V336 M300 68V336 M416 68V336 M532 68V336 M648 68V336 M764 68V336 M880 68V336 M996 68V336" stroke="#d5e0e8" fill="none"/>
+<text x="41" y="96" class="" font-weight="bold">Edge</text>
+<text x="41" y="141" class="mono" >stall</text>
+<text x="41" y="177" class="mono" >redirect</text>
+<text x="41" y="220" class="mono" >pc</text>
+<text x="41" y="266" class="mono" font-weight="bold">IF/ID</text>
+<text x="41" y="314" class="mono" font-weight="bold">ID/EX</text>
+<g transform="translate(242,0)" text-anchor="middle">
+<text y="96" class="mono" font-weight="bold">1</text>
+<text y="141" class="mono" >0</text>
+<text y="177" class="mono" >0</text>
+<text y="220" class="mono" >0x04</text>
+<text y="266" class="mono" font-weight="bold">LW</text>
+<text y="314" class="empty" >bubble</text>
+</g>
+<g transform="translate(358,0)" text-anchor="middle">
+<text y="96" class="mono" font-weight="bold">2</text>
+<text y="141" class="mono" >0</text>
+<text y="177" class="mono" >0</text>
+<text y="220" class="mono" >0x08</text>
+<text y="266" class="mono" font-weight="bold">ADD</text>
+<text y="314" class="mono" font-weight="bold">LW</text>
+</g>
+<g transform="translate(474,0)" text-anchor="middle">
+<text y="96" class="mono hold" font-weight="bold">3</text>
+<text y="141" class="mono hold" >1</text>
+<text y="177" class="mono hold" >0</text>
+<text y="220" class="mono hold" >0x08</text>
+<text y="266" class="mono hold" font-weight="bold">ADD</text>
+<text y="314" class="empty hold" >bubble</text>
+</g>
+<g transform="translate(590,0)" text-anchor="middle">
+<text y="96" class="mono" font-weight="bold">4</text>
+<text y="141" class="mono" >0</text>
+<text y="177" class="mono" >0</text>
+<text y="220" class="mono" >0x0C</text>
+<text y="266" class="mono" font-weight="bold">BEQ</text>
+<text y="314" class="mono" font-weight="bold">ADD</text>
+</g>
+<g transform="translate(706,0)" text-anchor="middle">
+<text y="96" class="mono" font-weight="bold">5</text>
+<text y="141" class="mono" >0</text>
+<text y="177" class="mono" >0</text>
+<text y="220" class="mono" >0x10</text>
+<text y="266" class="mono" font-weight="bold">SW</text>
+<text y="314" class="mono" font-weight="bold">BEQ</text>
+</g>
+<g transform="translate(822,0)" text-anchor="middle">
+<text y="96" class="mono jump" font-weight="bold">6</text>
+<text y="141" class="mono jump" >1</text>
+<text y="177" class="mono jump" >1</text>
+<text y="220" class="mono jump" >0x14</text>
+<text y="266" class="empty jump" >bubble</text>
+<text y="314" class="empty jump" >bubble</text>
+</g>
+<g transform="translate(938,0)" text-anchor="middle">
+<text y="96" class="mono" font-weight="bold">7</text>
+<text y="141" class="mono" >0</text>
+<text y="177" class="mono" >0</text>
+<text y="220" class="mono" >0x18</text>
+<text y="266" class="mono" font-weight="bold">ADDI</text>
+<text y="314" class="empty" >bubble</text>
+</g>
+<g transform="translate(1054,0)" text-anchor="middle">
+<text y="96" class="mono" font-weight="bold">8</text>
+<text y="141" class="mono" >0</text>
+<text y="177" class="mono" >0</text>
+<text y="220" class="mono" >0x1C</text>
+<text y="266" class="mono" font-weight="bold">NOP</text>
+<text y="314" class="mono" font-weight="bold">ADDI</text>
+</g>
+<circle cx="36" cy="371" r="6" fill="#b9670a"/>
+<text x="54" y="377" class="hold">Edge 3</text>
+<text x="133" y="377">The PC and ADD hold. ID/EX receives a bubble.</text>
+<circle cx="36" cy="406" r="6" fill="#0b7a71"/>
+<text x="54" y="412" class="jump">Edge 6</text>
+<text x="133" y="412">Redirect wins over stall. Both slots clear, so the wrong-path SW cannot enter ID/EX.</text>
+</svg>

@@ -1,0 +1,14 @@
+/sim/
+__pycache__/
+*.pyc
+*.vcd
+*.fst
+*.vvp
+/obj_dir/
+.DS_Store
+Thumbs.db
+
+# Windows download metadata exposed as separate files on WSL
+*:Zone.Identifier
+*:Zone.Identifier:$DATA
+*.Zone.Identifier

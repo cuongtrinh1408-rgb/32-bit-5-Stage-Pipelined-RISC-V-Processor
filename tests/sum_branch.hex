@@ -1,0 +1,10 @@
+00700093  // 0x00  addi x1,x0,7
+00500113  // 0x04  addi x2,x0,5
+002081b3  // 0x08  add  x3,x1,x2      x3 = 12
+00302023  // 0x0c  sw   x3,0(x0)      store 12
+00002203  // 0x10  lw   x4,0(x0)      x4 = 12
+402202b3  // 0x14  sub  x5,x4,x2      x5 = 7
+00128663  // 0x18  beq  x5,x1,+12     jump to 0x24
+00002023  // 0x1c  sw   x0,0(x0)      must be squashed
+fff00313  // 0x20  addi x6,x0,-1      must be squashed
+02a00313  // 0x24  addi x6,x0,42      x6 = 42

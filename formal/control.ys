@@ -1,0 +1,8 @@
+read_verilog -formal rtl/if_id_reg.v rtl/rv32_fetch.v rtl/rv32_imm_gen.v rtl/rv32_decode.v
+read_verilog -formal rtl/rv32_regfile.v rtl/id_ex_reg.v rtl/rv32_frontend.v formal/control_properties.v
+prep -top control_properties -flatten
+memory_map
+opt -full
+check -assert
+# Any defined starting state and inputs. Check the state after one transition.
+sat -verify -seq 2 -set-init-def -set-def-inputs -prove-skip 1 -prove ok 1 -show-ports

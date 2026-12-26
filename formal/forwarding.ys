@@ -1,0 +1,4 @@
+read_verilog -formal rtl/rv32_forwarding_unit.v rtl/rv32_interlock.v formal/forwarding_properties.v
+prep -top forwarding_properties -flatten
+check -assert
+sat -verify -set-def-inputs -prove ok 1 -show-ports

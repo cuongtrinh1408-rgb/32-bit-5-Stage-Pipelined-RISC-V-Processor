@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="452" viewBox="0 0 1152 452" role="img" aria-labelledby="title desc">
+<title id="title">Instruction fetch through a stall and redirect</title>
+<desc id="desc">The ADD instruction stays in IF/ID on edge 3. On edge 6 a redirect overrides a stall, drops the SW and sets the PC to 0x14. An invalid bubble and a valid NOP are distinct.</desc>
+<style>
+text{font-family:Arial,'Liberation Sans',sans-serif;fill:#182d45;font-size:20px}
+.m{font-family:'DejaVu Sans Mono',monospace;font-size:20px}
+.label{fill:#4b6279;font-size:19px}
+.top{font-weight:700;font-size:26px}
+.hold{fill:#8b4605;font-weight:700}
+.jump{fill:#00645d;font-weight:700}
+</style>
+<rect width="1152" height="452" fill="#f8fafc"/>
+<text x="28" y="42" class="top">Instruction fetch</text>
+<text x="1124" y="41" text-anchor="end" class="label">Inputs at each rising edge  /  State after the edge</text>
+<rect x="24" y="66" width="1104" height="305" rx="9" fill="#ffffff" stroke="#ccd9e3"/>
+<rect x="420" y="66" width="118" height="305" fill="#fff0d9"/>
+<rect x="774" y="66" width="118" height="305" fill="#d8f4ef"/>
+<path d="M24 112H1128 M24 202H1128" fill="none" stroke="#b4c5d3" stroke-width="1.5"/>
+<path d="M184 66V371 M302 66V371 M420 66V371 M538 66V371 M656 66V371 M774 66V371 M892 66V371 M1010 66V371" stroke="#d8e1ea" fill="none"/>
+<text x="42" y="96" font-weight="bold">Edge</text>
+<text x="42" y="145" class="m">stall</text>
+<text x="42" y="186" class="m">redirect</text>
+<text x="42" y="234" class="m">pc</text>
+<text x="42" y="274" class="m">id_pc</text>
+<text x="42" y="314" class="m">id_valid</text>
+<text x="42" y="354" class="m">IF/ID</text>
+<g text-anchor="middle" transform="translate(243,0)">
+<text class="m" y="96" font-weight="bold">1</text>
+<text class="m" y="145">0</text>
+<text class="m" y="186">0</text>
+<text class="m" y="234">0x04</text>
+<text class="m" y="274">0x00</text>
+<text class="m" y="314">1</text>
+<text class="m" y="354" font-weight="bold">LW</text>
+</g>
+<g text-anchor="middle" transform="translate(361,0)">
+<text class="m" y="96" font-weight="bold">2</text>
+<text class="m" y="145">0</text>
+<text class="m" y="186">0</text>
+<text class="m" y="234">0x08</text>
+<text class="m" y="274">0x04</text>
+<text class="m" y="314">1</text>
+<text class="m" y="354" font-weight="bold">ADD</text>
+</g>
+<g text-anchor="middle" transform="translate(479,0)">
+<text class="m hold" y="96" font-weight="bold">3</text>
+<text class="m hold" y="145">1</text>
+<text class="m hold" y="186">0</text>
+<text class="m hold" y="234">0x08</text>
+<text class="m hold" y="274">0x04</text>
+<text class="m hold" y="314">1</text>
+<text class="m hold" y="354" font-weight="bold">ADD</text>
+</g>
+<g text-anchor="middle" transform="translate(597,0)">
+<text class="m" y="96" font-weight="bold">4</text>
+<text class="m" y="145">0</text>
+<text class="m" y="186">0</text>
+<text class="m" y="234">0x0C</text>
+<text class="m" y="274">0x08</text>
+<text class="m" y="314">1</text>
+<text class="m" y="354" font-weight="bold">BEQ</text>
+</g>
+<g text-anchor="middle" transform="translate(715,0)">
+<text class="m" y="96" font-weight="bold">5</text>
+<text class="m" y="145">0</text>
+<text class="m" y="186">0</text>
+<text class="m" y="234">0x10</text>
+<text class="m" y="274">0x0C</text>
+<text class="m" y="314">1</text>
+<text class="m" y="354" font-weight="bold">SW</text>
+</g>
+<g text-anchor="middle" transform="translate(833,0)">
+<text class="m jump" y="96" font-weight="bold">6</text>
+<text class="m jump" y="145">1</text>
+<text class="m jump" y="186">1</text>
+<text class="m jump" y="234">0x14</text>
+<text class="m jump" y="274">—</text>
+<text class="m jump" y="314">0</text>
+<text class="m jump" y="354" font-weight="bold">bubble</text>
+</g>
+<g text-anchor="middle" transform="translate(951,0)">
+<text class="m" y="96" font-weight="bold">7</text>
+<text class="m" y="145">0</text>
+<text class="m" y="186">0</text>
+<text class="m" y="234">0x18</text>
+<text class="m" y="274">0x14</text>
+<text class="m" y="314">1</text>
+<text class="m" y="354" font-weight="bold">ADDI</text>
+</g>
+<g text-anchor="middle" transform="translate(1069,0)">
+<text class="m" y="96" font-weight="bold">8</text>
+<text class="m" y="145">0</text>
+<text class="m" y="186">0</text>
+<text class="m" y="234">0x1C</text>
+<text class="m" y="274">0x18</text>
+<text class="m" y="314">1</text>
+<text class="m" y="354" font-weight="bold">NOP</text>
+</g>
+<circle cx="37" cy="411" r="6" fill="#b66508"/>
+<text x="55" y="418" class="hold">3</text>
+<text x="78" y="418">Hold ADD at 0x04 and keep PC at 0x08.</text>
+<circle cx="582" cy="411" r="6" fill="#087a70"/>
+<text x="600" y="418" class="jump">6</text>
+<text x="625" y="418">Discard SW and fetch from 0x14 next.</text>
+</svg>

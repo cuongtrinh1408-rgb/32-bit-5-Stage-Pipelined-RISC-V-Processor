@@ -1,0 +1,4 @@
+read_verilog -formal rtl/rv32_imm_gen.v rtl/rv32_decode.v formal/decode_properties.v
+prep -top decode_properties -flatten
+check -assert
+sat -verify -set-def-inputs -prove ok 1 -show-ports

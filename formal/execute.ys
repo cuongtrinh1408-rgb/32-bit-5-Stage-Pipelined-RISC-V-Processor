@@ -1,0 +1,4 @@
+read_verilog -formal rtl/rv32_alu.v rtl/rv32_execute.v formal/execute_properties.v
+prep -top execute_properties -flatten
+check -assert
+sat -verify -set-def-inputs -prove ok 1 -show-ports

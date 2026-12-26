@@ -1,0 +1,15 @@
+read_verilog rtl/rv32_fetch.v rtl/if_id_reg.v rtl/rv32_imm_gen.v rtl/rv32_decode.v
+read_verilog rtl/rv32_regfile.v rtl/id_ex_reg.v rtl/rv32_frontend.v
+read_verilog rtl/rv32_alu.v rtl/rv32_execute.v rtl/rv32_interlock.v rtl/rv32_forwarding_unit.v
+read_verilog rtl/ex_mem_reg.v rtl/mem_wb_reg.v rtl/rv32_pipeline.v
+# Run identical generic synthesis flows with only the forwarding parameter changed.
+design -save rtl_source
+chparam -set FORWARDING 1'b0 rv32_pipeline
+synth -top rv32_pipeline
+check -assert
+tee -o sim/synth_baseline.rpt stat
+
+design -load rtl_source
+synth -top rv32_pipeline
+check -assert
+tee -o sim/synth_forwarding.rpt stat

@@ -1,0 +1,34 @@
+name: RISC-V pipeline regression
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Install Icarus Verilog and Yosys
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends iverilog yosys
+      - name: Simulate, test the checker, run formal checks and synthesize
+        run: make check SIM=iverilog
+      - name: Repeat the CPU comparison across 13 seeds
+        run: make sweep SIM=iverilog
+      - name: Verify the published trace excerpts
+        run: |
+          head -n 17 sim/trace.csv | diff -u docs/trace.csv -
+          head -n 17 sim/mutation.csv | diff -u docs/mutation.csv -
+          head -n 17 sim/frontend.csv | diff -u docs/frontend.csv -
+          head -n 23 sim/baseline.csv | cut -d, -f1-25 | diff -u docs/sum_branch.csv -
+          head -n 16 sim/pipeline.csv | diff -u docs/sum_branch_forwarded.csv -
+          diff -u docs/baseline.csv sim/baseline_summary.csv
+          diff -u docs/comparison.csv sim/comparison.csv
+          diff -u docs/forwarding_tests.csv sim/forwarding_tests.csv
+          diff -u docs/priority.csv sim/priority.csv
+          diff -u docs/seeds.csv sim/seeds.csv

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="620" viewBox="0 0 1360 620" role="img" aria-labelledby="title desc">
+  <title id="title">RV32 five-stage pipeline with forwarding enabled</title>
+  <desc id="desc">Instruction fetch, decode, execute, memory and writeback. A taken branch in EX redirects the PC and flushes IF/ID and ID/EX. A load-use stall holds PC and IF/ID and inserts a bubble in ID/EX. Both EX inputs can select an EX/MEM ALU result or MEM/WB data. Writeback also bypasses to the register file in ID.</desc>
+  <rect x="0" y="0" width="1360" height="620" rx="0" fill="#f7fafc" stroke="none" stroke-width="2" />
+  <rect x="0" y="0" width="1360" height="60" rx="0" fill="#152e48" stroke="none" stroke-width="2" />
+  <text x="91" y="37.82" fill="#85e4d3" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle">IF</text>
+  <text x="157" y="37.82" fill="#ffffff" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Fetch</text>
+  <text x="340" y="37.82" fill="#85e4d3" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle">ID</text>
+  <text x="416" y="37.82" fill="#ffffff" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Decode</text>
+  <text x="630" y="37.82" fill="#85e4d3" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle">EX</text>
+  <text x="709" y="37.82" fill="#ffffff" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Execute</text>
+  <text x="920" y="37.82" fill="#85e4d3" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle">MEM</text>
+  <text x="1009" y="37.82" fill="#ffffff" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Memory</text>
+  <text x="1168" y="37.82" fill="#85e4d3" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle">WB</text>
+  <text x="1256" y="37.82" fill="#ffffff" font-family="Arial, Liberation Sans, sans-serif" font-size="23" font-weight="700" text-anchor="middle">Writeback</text>
+  <rect x="254" y="14" width="2" height="32" rx="0" fill="#47647e" stroke="none" stroke-width="2" />
+  <rect x="525" y="14" width="2" height="32" rx="0" fill="#47647e" stroke="none" stroke-width="2" />
+  <rect x="840" y="14" width="2" height="32" rx="0" fill="#47647e" stroke="none" stroke-width="2" />
+  <rect x="1106" y="14" width="2" height="32" rx="0" fill="#47647e" stroke="none" stroke-width="2" />
+  <rect x="238" y="192" width="34" height="209" rx="6" fill="#294866" stroke="none" stroke-width="2" />
+  <text x="255" y="302.8" fill="#ffffff" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" transform="rotate(-90 255 296)">IF / ID</text>
+  <rect x="509" y="192" width="34" height="209" rx="6" fill="#294866" stroke="none" stroke-width="2" />
+  <text x="526" y="302.8" fill="#ffffff" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" transform="rotate(-90 526 296)">ID / EX</text>
+  <rect x="824" y="192" width="34" height="209" rx="6" fill="#294866" stroke="none" stroke-width="2" />
+  <text x="841" y="302.8" fill="#ffffff" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" transform="rotate(-90 841 296)">EX / MEM</text>
+  <rect x="1090" y="192" width="34" height="209" rx="6" fill="#294866" stroke="none" stroke-width="2" />
+  <text x="1107" y="302.8" fill="#ffffff" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle" transform="rotate(-90 1107 296)">MEM / WB</text>
+  <rect x="35" y="192" width="180" height="80" rx="10" fill="#ffffff" stroke="#94adbf" stroke-width="2" />
+  <text x="125.0" y="225.48" fill="#1c3853" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Fetch PC</text>
+  <text x="125.0" y="253.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">PC + 4 or target</text>
+  <rect x="35" y="321" width="180" height="80" rx="10" fill="#eef4fa" stroke="#63809b" stroke-width="2" stroke-dasharray="8 5" />
+  <text x="125.0" y="354.48" fill="#1c3853" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Instruction</text>
+  <text x="125.0" y="382.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">32-bit read</text>
+  <rect x="296" y="192" width="189" height="80" rx="10" fill="#ffffff" stroke="#94adbf" stroke-width="2" />
+  <text x="390.5" y="225.48" fill="#1c3853" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Decoder</text>
+  <text x="390.5" y="253.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Control, immediate</text>
+  <rect x="296" y="321" width="189" height="80" rx="10" fill="#ffffff" stroke="#94adbf" stroke-width="2" />
+  <text x="390.5" y="354.48" fill="#1c3853" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Register file</text>
+  <text x="390.5" y="382.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">2 reads, 1 write</text>
+  <rect x="568" y="192" width="231" height="80" rx="10" fill="#ffffff" stroke="#94adbf" stroke-width="2" />
+  <text x="683.5" y="225.48" fill="#1c3853" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">ALU and branch</text>
+  <text x="683.5" y="253.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Result and target</text>
+  <rect x="568" y="321" width="231" height="80" rx="10" fill="#e2f7f1" stroke="#299787" stroke-width="2" />
+  <text x="683.5" y="354.48" fill="#1c3853" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Operand muxes</text>
+  <text x="683.5" y="382.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">A, B and store data</text>
+  <rect x="882" y="192" width="184" height="80" rx="10" fill="#eef4fa" stroke="#63809b" stroke-width="2" stroke-dasharray="8 5" />
+  <text x="974.0" y="225.48" fill="#1c3853" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Data port</text>
+  <text x="974.0" y="253.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">LW or SW</text>
+  <rect x="882" y="321" width="184" height="80" rx="10" fill="#ffffff" stroke="#94adbf" stroke-width="2" />
+  <text x="974.0" y="354.48" fill="#1c3853" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Result select</text>
+  <text x="974.0" y="382.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">ALU or load</text>
+  <rect x="1148" y="192" width="180" height="80" rx="10" fill="#ffffff" stroke="#94adbf" stroke-width="2" />
+  <text x="1238.0" y="225.48" fill="#1c3853" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Retirement</text>
+  <text x="1238.0" y="253.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">PC, instruction</text>
+  <rect x="1148" y="321" width="180" height="80" rx="10" fill="#eaf2ff" stroke="#608dc9" stroke-width="2" />
+  <text x="1238.0" y="354.48" fill="#1c3853" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Register write</text>
+  <text x="1238.0" y="382.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">wb_we, rd, data</text>
+  <polyline points="215,232 229,232" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="238,232 227,238 227,226" fill="#385975" />
+  <polyline points="215,361 229,361" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="238,361 227,367 227,355" fill="#385975" />
+  <polyline points="272,232 287,232" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="296,232 285,238 285,226" fill="#385975" />
+  <polyline points="272,361 287,361" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="296,361 285,367 285,355" fill="#385975" />
+  <polyline points="485,232 500,232" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="509,232 498,238 498,226" fill="#385975" />
+  <polyline points="485,361 500,361" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="509,361 498,367 498,355" fill="#385975" />
+  <polyline points="543,232 559,232" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="568,232 557,238 557,226" fill="#385975" />
+  <polyline points="543,361 559,361" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="568,361 557,367 557,355" fill="#385975" />
+  <polyline points="799,232 815,232" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="824,232 813,238 813,226" fill="#385975" />
+  <polyline points="799,361 815,361" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="824,361 813,367 813,355" fill="#385975" />
+  <polyline points="858,232 873,232" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="882,232 871,238 871,226" fill="#385975" />
+  <polyline points="858,361 873,361" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="882,361 871,367 871,355" fill="#385975" />
+  <polyline points="1124,232 1139,232" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="1148,232 1137,238 1137,226" fill="#385975" />
+  <polyline points="1124,361 1139,361" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="1148,361 1137,367 1137,355" fill="#385975" />
+  <polyline points="1066,361 1081,361" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="1090,361 1079,367 1079,355" fill="#385975" />
+  <polyline points="125,272 125,312" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="125,321 119,310 131,310" fill="#385975" />
+  <polyline points="390,272 390,312" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="390,321 384,310 396,310" fill="#385975" />
+  <polyline points="974,272 974,312" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="974,321 968,310 980,310" fill="#385975" />
+  <polyline points="683,321 683,281" fill="none" stroke="#385975" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="683,272 689,283 677,283" fill="#385975" />
+  <text x="752" y="301.78" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle">A, B</text>
+  <text x="390" y="95.14" fill="#b33450" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle">Taken branch  ·  redirect PC and flush both younger slots</text>
+  <polyline points="683,192 683,112 88,112 88,183" fill="none" stroke="#b33450" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="88,192 82,181 94,181" fill="#b33450" />
+  <circle cx="247" cy="112" r="4.5" fill="#b33450" />
+  <polyline points="247,112 247,183" fill="none" stroke="#b33450" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="247,192 241,181 253,181" fill="#b33450" />
+  <circle cx="518" cy="112" r="4.5" fill="#b33450" />
+  <polyline points="518,112 518,183" fill="none" stroke="#b33450" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="518,192 512,181 524,181" fill="#b33450" />
+  <rect x="760" y="81" width="568" height="79" rx="10" fill="#fff3e2" stroke="#e5b26b" stroke-width="1.6" />
+  <text x="1044" y="113.48" fill="#a45009" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" text-anchor="middle">Load-use interlock</text>
+  <text x="1044" y="142.8" fill="#a45009" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="400" text-anchor="middle">Hold PC and IF/ID. Insert one bubble into ID/EX.</text>
+  <polyline points="752,148 170,148" fill="none" stroke="#f7fafc" stroke-width="10" stroke-linejoin="round" />
+  <polyline points="760,148 163,148 163,183" fill="none" stroke="#a45009" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="163,192 157,181 169,181" fill="#a45009" />
+  <circle cx="263" cy="148" r="4.5" fill="#a45009" />
+  <polyline points="263,148 263,183" fill="none" stroke="#a45009" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="263,192 257,181 269,181" fill="#a45009" />
+  <circle cx="534" cy="148" r="4.5" fill="#a45009" />
+  <polyline points="534,148 534,183" fill="none" stroke="#a45009" stroke-width="3.4" stroke-linejoin="round" />
+  <polygon points="534,192 528,181 540,181" fill="#a45009" />
+  <polyline points="841,401 841,448 739,448 739,410" fill="none" stroke="#007669" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="739,401 745,412 733,412" fill="#007669" />
+  <text x="962" y="453.8" fill="#007669" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">EX/MEM  ·  ALU only</text>
+  <polyline points="1107,401 1107,502 627,502 627,410" fill="none" stroke="#007669" stroke-width="4" stroke-linejoin="round" />
+  <polygon points="627,401 633,412 621,412" fill="#007669" />
+  <text x="863" y="487.8" fill="#007669" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">MEM/WB  ·  ALU result or load data</text>
+  <polyline points="1238,401 1238,556 390,556 390,410" fill="none" stroke="#245eb2" stroke-width="3.5" stroke-linejoin="round" />
+  <polygon points="390,401 396,412 384,412" fill="#245eb2" />
+  <text x="812" y="541.8" fill="#245eb2" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" text-anchor="middle">WB to ID  ·  write and bypass on the same edge</text>
+  <rect x="24" y="579" width="1312" height="1" rx="0" fill="#c7d7e2" stroke="none" stroke-width="2" />
+  <text x="680" y="605.46" fill="#485f77" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Dashed boxes connect to external memories. Each pipeline register carries a valid bit, the PC and the instruction.</text>
+</svg>

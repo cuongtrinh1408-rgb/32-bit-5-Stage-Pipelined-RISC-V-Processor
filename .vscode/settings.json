@@ -1,0 +1,7 @@
+{
+  "files.exclude": {
+    "**/*:Zone.Identifier": true,
+    "**/*:Zone.Identifier:$DATA": true,
+    "**/*.Zone.Identifier": true
+  }
+}

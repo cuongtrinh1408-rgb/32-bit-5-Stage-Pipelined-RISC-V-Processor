@@ -1,0 +1,5 @@
+read_verilog -formal rtl/if_id_reg.v rtl/rv32_fetch.v formal/fetch_properties.v
+prep -top fetch_properties -flatten
+check -assert
+# Step 1 samples arbitrary state and inputs. Step 2 checks the resulting state.
+sat -verify -seq 2 -set-init-def -set-def-inputs -prove-skip 1 -prove ok 1 -show-ports
