@@ -1,86 +1,93 @@
-# 32-bit five-stage RISC-V processor
+# Five-stage RISC-V CPU in Verilog
 
-An in-order Verilog core implementing 15 RV32I instructions. One parameter switches between a pipeline that waits for pending writes and one that forwards results to the execute stage. On the same 16 programs at seed 42, forwarding reduced the cycle count by **18.1%**. Both configurations retired the same 825 instructions with identical register writes and memory transactions.
+I built this 32-bit core after my [single-cycle RISC-V CPU](https://github.com/cuongtrinh1408-rgb/32-bit-Single-Cycle-RISC-V-Processor). It runs 15 RV32I instructions. I kept the original pipeline as a baseline so I could measure what forwarding changed.
 
-[Top-level RTL](rtl/rv32_pipeline.v) · [Testbench](tb/tb_pipeline.v) · [Python reference](scripts/rv32_ref.py) · [Verification results](docs/results.md) · [Editable diagram](docs/rv32_datapath.drawio)
+## How can a wrong ADD leave every register correct?
 
-![Five pipeline stages with branch recovery, a load-use interlock, two forwarding paths and a WB-to-ID bypass](docs/rv32_datapath.svg)
+I used this [four-instruction program](tests/priority.hex) to see what a final register check would miss.
 
-The [forwarding unit](rtl/rv32_forwarding_unit.v) selects each EX operand independently. A matching ALU result in EX/MEM takes priority over MEM/WB. A load in EX/MEM only has its address, so the [interlock](rtl/rv32_interlock.v) inserts one bubble before an immediate consumer. A taken branch in EX overrides the hold and flushes both younger instructions.
+```asm
+addi x1, x0, 9     # older x1 = 9
+addi x1, x1, 4     # newer x1 = 13
+add  x2, x1, x1    # should write 26
+addi x2, x0, 0     # overwrite x2
+```
 
-## Run the design
+In cycle 5, EX/MEM has the new value of `x1` (13) and MEM/WB still has the old one (9). Both match the ADD. I deliberately reversed the [forwarding priority](rtl/rv32_forwarding_unit.v) in a second copy of the core. It added 9 + 9 instead of 13 + 13.
 
-Install Python 3.8+ and Icarus Verilog with VVP. The tests use the Python standard library and include their own instruction images and encoders. On Ubuntu or WSL, the following commands also install the tools for formal checks and synthesis.
+![GTKWave showing the two ADD results, 26 and 18, followed by a write to x2 at 75 ns and a clear at 85 ns in both cores.](docs/waves/priority.png)
+
+Watch the bottom two rows. At **75 ns** (cycle 7), the cores write **26** and **18** to `x2`. At **85 ns** (cycle 8), the last ADDI clears both copies of `x2`. A final register comparison misses the error. The [cycle checker](scripts/check_pipeline.py) catches it in cycle 5, as soon as `forward_a` picks the older value.
+
+Run `make mutation` to [reproduce the fault](scripts/check_suite.py) or `make view-priority` to open the [two cores in GTKWave](docs/results.md#forwarding-priority).
+
+## What changed when I added forwarding
+
+My [first pipeline](docs/pipeline.md) waited for writeback whenever a source register had a pending write. In the [current design](rtl/rv32_pipeline.v), each EX operand can take either blue path. EX/MEM gets priority for ALU results. Both versions share the WB-to-ID bypass.
+
+![Five pipeline stages. Blue lines feed the operand multiplexers from EX/MEM and MEM/WB.](docs/rv32_datapath.svg)
+
+A load is different. In [sum_branch](tests/sum_branch.hex), `lw x4, 0(x0)` loads 12 and the next instruction subtracts 5 from it. EX/MEM holds the address, 0. The [interlock](rtl/rv32_interlock.v) makes SUB wait one cycle for the value, 12.
+
+<details>
+<summary>See the load, the stall and the taken branch in GTKWave</summary>
+
+![The load holds SUB for one cycle. SUB produces 7 and BEQ takes the branch.](docs/waves/sum_branch.png)
+
+At 74 ns the SUB waits. At 84 ns EX is empty while memory returns 12. At 94 ns SUB gets 12 from MEM/WB and computes 7. BEQ then uses that 7 to skip a store that would have erased the 12.
+
+Open this view with `make view`. The [timing notes](docs/forwarding.md#reproduce-the-15-cycle-example) include both runs.
+
+</details>
+
+## Where the cycles went
+
+I compared two programs that each retire eight instructions. Forwarding saves seven cycles in `sum_branch` and none when the instructions are independent.
+
+| Program | Baseline cycles | With forwarding | Data stalls |
+| --- | ---: | ---: | ---: |
+| `independent` | 12 | 12 | 0 → 0 |
+| `sum_branch` | 22 | 15 | 8 → 1 |
+| [All 16 programs, seed 42](docs/comparison.csv) | 1,198 | 981 | 239 → 22 |
+
+Across all 16 programs, both versions retired 825 instructions. Forwarding cut the cycle count by **18.1%** and added [187 generic cells](docs/results.md#synthesis) in Yosys. I haven't measured clock frequency or execution time on hardware.
+
+## Run it locally
+
+With Python 3.8+, Make and Icarus Verilog installed, run these commands from the project root.
+
+```sh
+make core
+make mutation
+```
+
+`make core` checks both pipelines against a [Python model](scripts/rv32_ref.py). `make mutation` tests the checker with two injected faults. **Ctrl+Shift+B** in VS Code also runs the fetch and decode tests.
+
+<details>
+<summary>Ubuntu / WSL setup and full regression</summary>
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y python3 iverilog make yosys
+sudo apt-get install -y python3 make iverilog yosys gtkwave
+make check
+make sweep
 ```
 
-Open the folder containing the Makefile in VS Code and press **Ctrl+Shift+B**, or run the same [verification suite](scripts/check_suite.py) from the terminal.
+`make check` includes five block-level formal checks and synthesis. `make sweep` repeats the comparison across [13 seeds](docs/seeds.csv). Only the GTKWave viewer needs a graphical session.
 
-```sh
-python3 -u scripts/check_suite.py --wave
-```
+[Verification results](docs/results.md) · [CI workflow](.github/workflows/verify.yml) · [CPU testbench](tb/tb_pipeline.v)
 
-The default task runs the fetch and decode tests, compares both CPU configurations, then deliberately introduces two faults in separate copies of the RTL. A passing run includes these lines.
+</details>
 
-```text
-PASS | 5-stage CPU | 16 programs | 15/15 instructions | 825 retired
-PASS | forwarding | 8/8 extra hazard tests
-PASS | sum_branch | cycles 22 -> 15 | stalls 8 -> 1 | mem[0]=12 x6=42
-PASS | 16-program comparison | cycles 1198 -> 981 | stalls 239 -> 22 | 18.1% fewer cycles
-PASS | forwarding fault caught at cycle 5 | x2 wrote 26 vs 18 | both ended at 0
-PASS | 2/2 injected faults detected | see sim/mutation.csv and sim/priority.csv
-```
+## One assumption I'd change
 
-Open `sim/pipeline.vcd` and `sim/baseline.vcd` in GTKWave to inspect the first program. The [waveform guide](docs/forwarding.md) lists the signals and rising edges to examine. Git ignores generated files under `sim/`.
+The [testbench](tb/tb_pipeline.v) uses separate instruction and data memories with combinational reads. I'd like to delay the load response by one clock and check whether SUB still gets 12. The current pipeline assumes a fixed memory latency. It has no cache, interrupts or traps.
 
-## What forwarding changes
+<details>
+<summary>15 supported RV32I instructions</summary>
 
-| Seed 42, 16 programs | Baseline | Forwarding |
-| --- | ---: | ---: |
-| Instructions retired | 825 | 825 |
-| Cycles | 1,198 | 981 |
-| Data stall cycles | 239 | 22 |
-| Cycles per retired instruction | 1.452 | 1.189 |
+`ADD`, `SUB`, `ADDI`, `AND`, `OR`, `XOR`, `SLL`, `SRL`, `SRA`, `SLT`, `SLTU`, `LW`, `SW`, `BEQ` and `BNE`.
 
-The pipeline saved 217 cycles by eliminating 217 data stalls. The [per-program comparison](docs/comparison.csv) includes fill and drain. It excludes the [eight directed hazard cases](docs/forwarding_tests.csv). Across [13 seeds](docs/seeds.csv), the reduction ranged from 15.9% to 19.1% on this workload.
+</details>
 
-Generic synthesis in Yosys 0.72 reported 6,869 cells for the baseline and 7,056 with forwarding, an increase of 2.7%. The memories are external. Clock frequency, physical area, power and elapsed time on hardware remain unmeasured.
-
-### Follow a value through the pipeline
-
-The [example program](tests/sum_branch.hex) adds 7 and 5. In cycle 5 the ADD gets 7 from MEM/WB and 5 from EX/MEM. A store writes 12 and a load reads it back. The dependent SUB waits one cycle, then BEQ uses its result to skip a store that would have erased the 12.
-
-![Writeback timing of eight instructions. Forwarding reduces the run from 22 to 15 cycles.](docs/forwarding.svg)
-
-[Baseline trace](docs/sum_branch.csv) · [Forwarded trace](docs/sum_branch_forwarded.csv) · [Why the last stall remains](docs/forwarding.md#why-one-stall-remains)
-
-## Verification
-
-The [checker](scripts/check_pipeline.py) compares EX operands and results, memory accesses, instruction retirement and final state against an instruction-level interpreter. Timing checks also cover bubbles, redirects and forwarding selectors.
-
-One [four-instruction test](tests/priority.hex) illustrates why the cycle trace matters. Reversing forwarding priority changes an ADD result from 26 to 18. The next instruction clears the destination in both runs. Only checking the final register contents would miss the wrong write. See the [cycle-by-cycle comparison](docs/priority.csv).
-
-| Command | What it runs |
-| --- | --- |
-| `make test` | Fetch, decode and both pipeline configurations |
-| `make wave` | The same simulations with VCD output |
-| `make core SEED=17` | CPU comparison with a different random seed |
-| `make mutation` | Two deliberate faults in fetch and forwarding |
-| `make formal` | Five Yosys SAT checks on individual blocks and front-end control |
-| `make synth` | Generic synthesis and structural checks for both configurations |
-| `make check` | Simulations, both fault tests, formal checks and synthesis |
-| `make sweep` | CPU comparison across 13 seeds with the default settings |
-
-The [GitHub Actions workflow](.github/workflows/verify.yml) runs `make check` and `make sweep` with Icarus, then compares the generated CSVs with the published results. To use Verilator 5 locally, run `make test SIM=verilator` with Make and a C++ compiler installed.
-
-## Scope and implementation
-
-- **ISA subset** — `ADD`, `SUB`, `ADDI`, `AND`, `OR`, `XOR`, `SLL`, `SRL`, `SRA`, `SLT`, `SLTU`, `LW`, `SW`, `BEQ` and `BNE`.
-- **Memory** — The core uses separate instruction and data ports with word-aligned byte addresses, combinational reads and rising-edge stores. The testbench supplies two 1 KiB memories.
-- **Control** — Reset is synchronous and active high. An unsupported instruction holds ID while older instructions drain. The bench uses a trailing zero word to stop. Traps, interrupts, caches and memory wait states are outside the design.
-- **Configurations** — Set `FORWARDING=0` for the baseline or keep the default `FORWARDING=1`. Both use the same [register file](rtl/rv32_regfile.v) with a WB-to-ID bypass.
-
-[Fetch](docs/fetch.md) · [Decode](docs/decode.md) · [Baseline pipeline](docs/pipeline.md) · [Forwarding](docs/forwarding.md) · [Related single-cycle processor](https://github.com/cuongtrinh1408-rgb/32-bit-Single-Cycle-RISC-V-Processor)
+[Fetch](docs/fetch.md) · [Decode](docs/decode.md) · [Baseline pipeline](docs/pipeline.md) · [Forwarding](docs/forwarding.md) · [Editable diagram](docs/rv32_datapath.drawio)

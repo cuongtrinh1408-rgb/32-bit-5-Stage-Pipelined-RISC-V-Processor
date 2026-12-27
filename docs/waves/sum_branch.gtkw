@@ -1,0 +1,55 @@
+[*] sum_branch | Icarus Verilog | 1 ps timescale
+[timestart] 45000
+[size] 1360 630
+[pos] -1 -1
+*-13.75 94000 74000 84000 94000 104000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[markername] AStall
+[markername] BBubble
+[markername] CSUB
+[markername] DBEQ
+[signals_width] 275
+[sst_expanded] 0
+@28
+tb_pipeline.dut.clk
+@22
+tb_pipeline.dut.pc[31:0]
+@28
+tb_pipeline.dut.id_valid
+@22
+tb_pipeline.dut.id_pc[31:0]
+@28
+[color] 2
+tb_pipeline.dut.stall
+@28
+tb_pipeline.dut.ex_valid
+@22
+tb_pipeline.dut.ex_pc[31:0]
+@28
+tb_pipeline.dut.ex_mem_read
+@28
+tb_pipeline.dut.dmem_re
+@24
+tb_pipeline.dut.dmem_rdata[31:0]
+@24
+tb_pipeline.dut.wb_data[31:0]
+@24
+[color] 2
+tb_pipeline.dut.forward_a[1:0]
+@24
+[color] 2
+tb_pipeline.dut.forward_b[1:0]
+@24
+tb_pipeline.dut.src_a[31:0]
+@24
+tb_pipeline.dut.src_b[31:0]
+@24
+tb_pipeline.dut.ex_result[31:0]
+@28
+[color] 2
+tb_pipeline.dut.redirect
+@22
+tb_pipeline.dut.target[31:0]
+@28
+tb_pipeline.dut.retire_valid
+[pattern_trace] 1
+[pattern_trace] 0

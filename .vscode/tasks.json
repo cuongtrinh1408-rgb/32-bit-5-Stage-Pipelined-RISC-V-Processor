@@ -27,6 +27,38 @@
       }
     },
     {
+      "label": "RISC-V: Compare the two writes to x2 in GTKWave",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "view-priority"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
+      "label": "RISC-V: Inspect sum_branch in GTKWave",
+      "type": "process",
+      "command": "make",
+      "args": [
+        "view"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      }
+    },
+    {
       "label": "RISC-V: Compare baseline and forwarding only",
       "type": "process",
       "command": "python3",

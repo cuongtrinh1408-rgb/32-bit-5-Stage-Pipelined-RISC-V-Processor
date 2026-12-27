@@ -37,6 +37,30 @@ The [four-word program](../tests/priority.hex) writes 9 to x1, adds 4 to x1, dou
 
 The first discrepancy is `forward_a` at cycle 5, with selector 1 instead of 2. Both runs finish after eight cycles with identical registers and memory. The [side-by-side trace](priority.csv) records the selectors, ALU results and WB values in decimal. The [test driver](../scripts/check_suite.py) requires the expected first error, both write sequences and equal final snapshots.
 
+#### Reproduce the waveform
+
+Run `make view-priority` on a machine with Icarus Verilog, Make and GTKWave. In VS Code use **Terminal → Run Task → RISC-V: Compare the two writes to x2 in GTKWave**. For a terminal-only run, `make priority-wave` writes `sim/priority.vcd` and checks the trace without opening a window.
+
+![One clock separates the two different writes to x2 from the common zero.](waves/priority.png)
+
+The [display bench](waves/priority_demo.v) runs two instances of the same core. Both fetch [the same four words](../tests/priority.hex). For the second instance, a simulation-only override selects MEM/WB when both paths offer a result for the same source. The ALU and register file in each instance compute and store their own values. Only the two selector wires are overridden.
+
+The [saved GTKWave view](waves/priority.gtkw) displays decimal values. The ADD reads x1 on both inputs, so the screenshot only shows operand A. The CSV checks both selectors.
+
+- **54 ns, cycle 5.** The two ALUs compute 26 and 18. The checker samples 1 ns before the rising edge.
+- **75 ns, cycle 7.** The register files accept those different values on the rising edge. The cursor at 79 ns shows both stored values.
+- **85 ns, cycle 8.** The last ADDI writes zero to both copies of x2.
+
+The regression injects the fault a different way. It changes the priority condition in a temporary source copy. To check the demonstration against a fresh run of that regression, run these commands from the repository root.
+
+```sh
+make mutation SIM=iverilog
+make priority-wave
+diff -u sim/priority.csv sim/priority_demo.csv
+```
+
+The diff should be empty. Both files contain eight rows of pre-edge samples. The display bench also checks the actual contents of x2 after cycles 7 and 8. The [Makefile](../Makefile) compares every demo row to [the published trace](priority.csv).
+
 ### Fetch priority
 
 The second fault prevents the PC from redirecting during a stall. Both versions clear the IF/ID valid bit, so checking validity alone misses the error. The [fetch checker](../scripts/check_fetch.py) requires the wrong PC at edge 6.
@@ -70,5 +94,17 @@ The last job drives stall and redirect as independent inputs and uses the separa
 ## Synthesis
 
 The [synthesis script](../scripts/synth.ys) runs identical generic synthesis and structural checks on both versions of `rv32_pipeline`. Yosys 0.72 via YoWASP reported 6,869 generic cells for the baseline and 7,056 with forwarding. The difference is 187 cells. Tool versions and optimization choices can change these counts. The testbench memories are outside the synthesized design. No implementation target or timing constraints were used.
+
+## Other ways to run the tests
+
+| Command | Purpose |
+| --- | --- |
+| `make test` | Run the fetch, decode and CPU simulations. |
+| `make wave` | Save VCD files for the same simulations. |
+| `make view` | Open the [sum_branch view](forwarding.md#reproduce-the-15-cycle-example) in GTKWave. |
+| `make core SEED=17` | Compare both CPU configurations on a different seed. |
+| `make formal` | Run the five SAT checks. |
+| `make synth` | Compare generic synthesis for both configurations. |
+| `make test SIM=verilator` | Use Verilator 5 with Make and a C++ compiler. |
 
 [Back to README](../README.md)

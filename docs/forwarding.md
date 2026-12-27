@@ -22,7 +22,22 @@ Store data is consumed in EX in this design. An immediately dependent LW followe
 
 ## Reproduce the 15-cycle example
 
-Run `python3 -u scripts/check_pipeline.py --wave` and open `sim/pipeline.vcd` in GTKWave. Under `tb_pipeline.dut` add `stall`, `ex_pc`, `forward_a`, `forward_b`, `src_a`, `src_b`, `ex_result`, `redirect`, `target`, `wb_we` and `wb_data`. In the baseline VCD, the corresponding scope is `tb_baseline.baseline.dut`. The CSV samples 1 ns before each rising edge. In the first program, cycle 1 ends at 15 ns.
+Run `make view` from the project root or select **Terminal → Run Task → RISC-V: Inspect sum_branch in GTKWave** in VS Code. This optional task requires Make, Python, Icarus Verilog, VVP and a graphical session. On Ubuntu or WSL with GUI support, install the viewer with `sudo apt-get install gtkwave`.
+
+The task regenerates both CPU traces and opens `sim/pipeline.vcd` with 19 signals under `tb_pipeline.dut`. The [layout](waves/sum_branch.gtkw) uses picoseconds internally and the [display settings](waves/gtkwaverc) show nanoseconds. The task copies the layout into `sim/` before opening it, so a local save leaves the published view intact.
+
+[Full-size GTKWave capture](waves/sum_branch.png) · [Program](../tests/sum_branch.hex) · [Cycle trace](sum_branch_forwarded.csv)
+
+The capture used Icarus Verilog 12.0 and GTKWave 3.3.121. PC and target signals are hexadecimal. The data buses and selectors are decimal. Read `target` only when `redirect` is high.
+
+| Marker | Sample | What to check |
+| --- | ---: | --- |
+| Stall | 74 ns | LW at `0x10` is in EX. SUB at `0x14` reads x4, so `stall = 1`. |
+| Bubble | 84 ns | The fetch PC remains at `0x18` and ID still holds SUB. EX is invalid while `dmem_re = 1` returns 12. |
+| SUB | 94 ns | MEM/WB supplies 12 through `forward_a = 1`. SUB subtracts 5 and produces 7. |
+| BEQ | 104 ns | EX/MEM supplies 7 through `forward_a = 2`. Both operands equal 7. At 105 ns the PC changes to `0x24` and the two younger slots clear. |
+
+The marker times match the [CSV](sum_branch_forwarded.csv), sampled 1 ns before each rising edge. Cycle 1 ends at 15 ns. For the baseline, open `sim/baseline.vcd` and select `tb_baseline.baseline.dut`. The two configurations have different timings.
 
 | Cycle | Rising edge | Expected behavior |
 | --- | --- | --- |

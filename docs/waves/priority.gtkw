@@ -1,0 +1,29 @@
+[*] Icarus Verilog, priority_demo, 1 ps ticks
+[timestart] 25000
+[size] 1140 314
+[pos] -1 -1
+*-13.9 79000 54000 75000 85000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[markername] AC5 ADD
+[markername] BC7 write
+[markername] CC8 clear
+[signals_width] 240
+[sst_expanded] 0
+@28
+priority_demo.clk
+@24
++good_src_a priority_demo.good.src_a[31:0]
+@24
+[color] 2
++fault_src_a priority_demo.fault.src_a[31:0]
+@24
++good_ex_result priority_demo.good.ex_result[31:0]
+@24
+[color] 2
++fault_ex_result priority_demo.fault.ex_result[31:0]
+@24
++good_x2 priority_demo.good_x2[31:0]
+@24
+[color] 2
++fault_x2 priority_demo.fault_x2[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

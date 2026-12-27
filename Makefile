@@ -6,7 +6,7 @@ PIPELINE = $(PYTHON) -u scripts/check_pipeline.py $(OPTIONS)
 FRONTEND = $(PYTHON) scripts/check_frontend.py $(OPTIONS)
 FETCH = $(PYTHON) scripts/check_fetch.py $(OPTIONS)
 
-.PHONY: test fetch decode core sweep wave mutation formal synth check clean
+.PHONY: test fetch decode core sweep wave view priority-wave view-priority mutation formal synth check clean
 # The simulator and mutation run share sim/vectors.txt.
 .NOTPARALLEL:
 test:
@@ -27,6 +27,27 @@ decode:
 wave:
 	$(PIPELINE) --wave
 	@echo "Compare sim/baseline.vcd with sim/pipeline.vcd in GTKWave"
+
+# The saved hierarchy and markers match the Icarus bench. Open a disposable
+# layout copy so saving a session never adds local paths to the tracked file.
+view:
+	@command -v gtkwave >/dev/null || { echo "Install GTKWave first (Ubuntu: sudo apt-get install gtkwave)." >&2; exit 1; }
+	$(PYTHON) -u scripts/check_pipeline.py --seed $(SEED) --sim iverilog --core-only --wave
+	cp docs/waves/sum_branch.gtkw sim/sum_branch.gtkw
+	gtkwave -6 -r docs/waves/gtkwaverc sim/pipeline.vcd sim/sum_branch.gtkw
+
+# A short side-by-side trace for the four instructions in tests/priority.hex.
+priority-wave:
+	@mkdir -p sim
+	iverilog -g2012 -Wall -s priority_demo -o sim/priority.vvp rtl/*.v docs/waves/priority_demo.v
+	vvp sim/priority.vvp
+	diff -u docs/priority.csv sim/priority_demo.csv
+	@echo "PASS | priority demo | 8 cycles match docs/priority.csv | x2: 26 vs 18, then 0"
+
+view-priority: priority-wave
+	@command -v gtkwave >/dev/null || { echo "Install GTKWave first (Ubuntu: sudo apt-get install gtkwave)." >&2; exit 1; }
+	cp docs/waves/priority.gtkw sim/priority.gtkw
+	gtkwave -6 -r docs/waves/gtkwaverc sim/priority.vcd sim/priority.gtkw
 
 mutation:
 	$(PYTHON) -u scripts/check_suite.py $(OPTIONS) --mutations-only

@@ -1,0 +1,27 @@
+# Only used when explicitly loaded for the sum_branch view.
+hier_max_level 1
+hide_sst on
+splash_disable on
+do_initial_zoom_fit off
+zoom_pow10_snap on
+use_pango_fonts on
+fontname_signals DejaVu Sans Mono 14
+fontname_waves DejaVu Sans Mono 13
+use_nonprop_fonts on
+scale_to_time_dimension n
+show_grid on
+show_base_symbols off
+lz_removal on
+fill_waveform on
+color_back 0f1826
+color_grid 23344c
+color_timeb 1b2a40
+color_time f0f5fd
+color_mark fbd785
+color_umark fce596
+color_value f4f7fd
+color_vbox 40d8c6
+color_vtrans 40d8c6
+color_1 6bedd2
+color_0 46c9b5
+color_1fill 174340
