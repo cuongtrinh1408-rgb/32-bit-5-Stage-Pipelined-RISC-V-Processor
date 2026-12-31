@@ -1,6 +1,8 @@
-# Five-stage RISC-V CPU in Verilog
+# 5-Stage Pipelined RISC-V Core with Forwarding & Hazard Detection
 
-I built this 32-bit core after my [single-cycle RISC-V CPU](https://github.com/cuongtrinh1408-rgb/32-bit-Single-Cycle-RISC-V-Processor). It runs 15 RV32I instructions. I kept the original pipeline as a baseline so I could measure what forwarding changed.
+I built this 32-bit Verilog core after my [single-cycle RISC-V CPU](https://github.com/cuongtrinh1408-rgb/32-bit-Single-Cycle-RISC-V-Processor). It supports 15 RV32I instructions. The pipeline forwards results from EX/MEM and MEM/WB, stalls for one cycle on load-use hazards, and flushes younger instructions on taken branches.
+
+I kept the original pipeline as a baseline. Across [16 test programs](docs/comparison.csv), forwarding cut data stalls from 239 to 22 and reduced the simulated cycle count by **18.1%** (1,198 to 981).
 
 ## How can a wrong ADD leave every register correct?
 
@@ -13,11 +15,11 @@ add  x2, x1, x1    # should write 26
 addi x2, x0, 0     # overwrite x2
 ```
 
-In cycle 5, EX/MEM has the new value of `x1` (13) and MEM/WB still has the old one (9). Both match the ADD. I deliberately reversed the [forwarding priority](rtl/rv32_forwarding_unit.v) in a second copy of the core. It added 9 + 9 instead of 13 + 13.
+When the ADD reaches the execute stage, EX/MEM holds the new value of `x1` (13) and MEM/WB still holds the old one (9). I deliberately reversed the [forwarding priority](rtl/rv32_forwarding_unit.v) in a second copy of the core. The [cycle checker](scripts/check_pipeline.py) flagged `forward_a` in **cycle 5**, when the faulty ADD used 9 for both operands and produced **18 instead of 26**.
 
 ![GTKWave showing the two ADD results, 26 and 18, followed by a write to x2 at 75 ns and a clear at 85 ns in both cores.](docs/waves/priority.png)
 
-Watch the bottom two rows. At **75 ns** (cycle 7), the cores write **26** and **18** to `x2`. At **85 ns** (cycle 8), the last ADDI clears both copies of `x2`. A final register comparison misses the error. The [cycle checker](scripts/check_pipeline.py) catches it in cycle 5, as soon as `forward_a` picks the older value.
+The bottom two rows in GTKWave show why the error disappears. At **75 ns** (cycle 7), the cores write 26 and 18 to `x2`. At **85 ns** (cycle 8), the last ADDI clears `x2` in both cores. The [cycle trace](docs/priority.csv) records both writes, but the final register values are identical.
 
 Run `make mutation` to [reproduce the fault](scripts/check_suite.py) or `make view-priority` to open the [two cores in GTKWave](docs/results.md#forwarding-priority).
 
@@ -50,7 +52,9 @@ I compared two programs that each retire eight instructions. Forwarding saves se
 | `sum_branch` | 22 | 15 | 8 → 1 |
 | [All 16 programs, seed 42](docs/comparison.csv) | 1,198 | 981 | 239 → 22 |
 
-Across all 16 programs, both versions retired 825 instructions. Forwarding cut the cycle count by **18.1%** and added [187 generic cells](docs/results.md#synthesis) in Yosys. I haven't measured clock frequency or execution time on hardware.
+I checked all 825 retired instructions in each version against a [Python reference model](scripts/rv32_ref.py). All five [module-level Yosys SAT checks](docs/results.md#formal-checks) passed, covering fetch, decode, execution, forwarding priority, and pipeline control.
+
+Forwarding added [187 generic cells](docs/results.md#synthesis) in Yosys. I haven't measured clock frequency or execution time on hardware.
 
 ## Run it locally
 
@@ -61,7 +65,7 @@ make core
 make mutation
 ```
 
-`make core` checks both pipelines against a [Python model](scripts/rv32_ref.py). `make mutation` tests the checker with two injected faults. **Ctrl+Shift+B** in VS Code also runs the fetch and decode tests.
+`make core` runs both pipelines against the reference model. `make mutation` tests the checker with two injected faults. **Ctrl+Shift+B** in VS Code also runs the fetch and decode tests.
 
 <details>
 <summary>Ubuntu / WSL setup and full regression</summary>
